@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨客获客助手隐私说明</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.85 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#24384c;background:#fff;overflow-wrap:anywhere}
+nav,main,footer{max-width:820px;margin:auto;padding:0 clamp(18px,4vw,38px)}
+header{border-bottom:1px solid #dce7ec}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:16px}
+nav strong{font-weight:780;letter-spacing:.07em;font-size:21px;color:#102639}
+nav strong::before{content:"";display:inline-block;width:.62em;height:.76em;border-radius:80% 15% 65% 65%;background:#008a99;transform:rotate(-28deg);margin-right:10px}
+a{color:#006f7b;font-size:15px;text-decoration:none;font-weight:600}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+main{padding-block:clamp(24px,5vw,48px)}
+h1,h2,h3,strong,th{color:#102639}
+h1,h2,h3{line-height:1.45;text-wrap:balance}
+h1{font-size:clamp(25px,4vw,34px);margin:0 0 20px}
+h2{font-size:clamp(20px,3vw,23px);border-left:4px solid #008a99;padding-left:12px;margin:1.8em 0 .6em}
+h3{font-size:18px;margin:1.5em 0 .7em}
+p,ul{margin:.6em 0 1em}
+ul{padding-left:1.3em}
+li+li{margin-top:.7em}li::marker{color:#008a99}
+code{background:#f1f6f8;font-size:.9em;padding:.12em .28em;border-radius:4px}
+pre{padding:14px;white-space:pre-wrap;background:#f1f6f8;border-radius:8px}
+pre code{padding:0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.7}
+th,td{padding:clamp(8px,2vw,14px);text-align:left;vertical-align:top;border:1px solid #dce7ec}
+th:first-child{width:32%}thead th{background:#eaf6f7;color:#055a65}
+footer{border-top:1px solid #dce7ec;padding-bottom:28px}
+</style>
+</head>
+<body>
+<header><nav><strong>墨客</strong><a href="./">← 返回获客助手</a></nav></header>
+<main>
+<h1>墨客获客助手隐私说明</h1>
+<p>本说明适用于豆包中的「墨客获客助手」及配套网页版。</p>
+<h2>在网页上使用</h2>
+<p>网页由 GitHub Pages 托管。打开页面时，浏览器会向 GitHub 请求网页文件。托管服务可能处理 IP 地址、浏览器类型等访问记录。网页没有接入开发者的客户库。</p>
+<ul><li><strong>打开豆包</strong>　点击后，网页通过 <code>doubao://</code> 将查询指令交给豆包客户端，尝试预填到输入框。指令包含你选择或填写的地区、墨水种类和企业类型，不附带你粘贴的企业名单。请核对内容，确认后手动发送。</li><li><strong>复制指令</strong>　网页将查询文字写入设备剪贴板。你可以在豆包中粘贴并发送。继续采集时，请把续采指令粘贴到原对话中。</li><li><strong>整理结果</strong>　从豆包复制结果后，你粘贴到网页的内容和合并后的列表只在当前页面内存中处理。网页不会将名单上传给 GitHub、豆包或开发者。刷新或关闭网页可能丢失尚未导出的结果。</li><li><strong>批量导出</strong>　请在离开页面前，将需要保留的名单导出为 CSV 或 JSON 文件并自行保存。剪贴板、浏览器恢复的表单和下载文件由你的设备或浏览器管理。转发或导入其他系统后，请在对应位置管理副本。</li></ul>
+<h2>在豆包中使用</h2>
+<p>墨客根据你提供的国家、地区、墨水种类和企业类型，协助整理公开的企业商务资料。你也可以仅要求生成检索词或核对资料缺项。使用这些功能无需向插件提供账号密码、API 密钥或私有客户库。</p>
+<p>本版本在豆包对话中提供文字操作规则。插件没有独立的开发者后台、用户账号或客户数据库。它不将会话内容自动发送到开发者服务器，也不自动向客户发消息。豆包会依据你所使用的功能处理对话、附件及搜索请求。联网搜索可能将检索词交给搜索服务，访问第三方网站时也适用该网站的数据处理规则。请在豆包内查看当前适用的隐私政策和相关设置。</p>
+<h2>哪些信息用于整理线索</h2>
+<ul><li>企业名称、主营业务、经营地区、公开营业地址、员工人数或厂房面积、企业总机、工作邮箱与来源链接用于识别企业和核对资料。</li><li>仅当企业为商务对接明确公开联系人及职务时，才应将其列入结果。资料缺失时保留空项。公开资料可能已经过期，也可能使用转接号码。</li><li>请勿输入私人联系方式、住宅地址、未成年人的个人信息、未经授权的名单或商业秘密。需要整理附件时，请先移除与本次任务无关的信息。</li></ul>
+<h2>更正、删除和反馈</h2>
+<p>如发现资料有误，请停止使用该条结果，并到原始来源核实。可在豆包提供的会话管理功能中删除相关对话，或通过豆包的帮助与反馈入口提出问题。反馈时请注明「墨客获客助手」、功能名称和问题类型，避免附带完整客户名单。涉及第三方网站原始信息的更正，请联系该信息发布方。</p>
+</main>
+<footer><a href="./">返回获客助手</a><a href="./evaluation.html">离线评测报告</a></footer>
+</body>
+</html>

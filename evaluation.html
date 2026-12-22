@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨客获客助手 1.0.0 离线评测报告</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.85 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#24384c;background:#fff;overflow-wrap:anywhere}
+nav,main,footer{max-width:820px;margin:auto;padding:0 clamp(18px,4vw,38px)}
+header{border-bottom:1px solid #dce7ec}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:16px}
+nav strong{font-weight:780;letter-spacing:.07em;font-size:21px;color:#102639}
+nav strong::before{content:"";display:inline-block;width:.62em;height:.76em;border-radius:80% 15% 65% 65%;background:#008a99;transform:rotate(-28deg);margin-right:10px}
+a{color:#006f7b;font-size:15px;text-decoration:none;font-weight:600}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+main{padding-block:clamp(24px,5vw,48px)}
+h1,h2,h3,strong,th{color:#102639}
+h1,h2,h3{line-height:1.45;text-wrap:balance}
+h1{font-size:clamp(25px,4vw,34px);margin:0 0 20px}
+h2{font-size:clamp(20px,3vw,23px);border-left:4px solid #008a99;padding-left:12px;margin:1.8em 0 .6em}
+h3{font-size:18px;margin:1.5em 0 .7em}
+p,ul{margin:.6em 0 1em}
+ul{padding-left:1.3em}
+li+li{margin-top:.7em}li::marker{color:#008a99}
+code{background:#f1f6f8;font-size:.9em;padding:.12em .28em;border-radius:4px}
+pre{padding:14px;white-space:pre-wrap;background:#f1f6f8;border-radius:8px}
+pre code{padding:0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.7}
+th,td{padding:clamp(8px,2vw,14px);text-align:left;vertical-align:top;border:1px solid #dce7ec}
+th:first-child{width:32%}thead th{background:#eaf6f7;color:#055a65}
+footer{border-top:1px solid #dce7ec;padding-bottom:28px}
+</style>
+</head>
+<body>
+<header><nav><strong>墨客</strong><a href="./">← 返回获客助手</a></nav></header>
+<main>
+<h1>墨客获客助手 1.0.0 离线评测报告</h1>
+<p><strong>评测日期</strong>　2026 年 12 月 22 日<br><strong>业务范围</strong>　为喷墨行业整理公开的设备商、设备代理商和墨水批发商资料。<br><strong>评测对象</strong>　豆包标准协议插件 <code>moke-tianwei</code> 的本地文件，以及独立配套网页的内嵌脚本。</p>
+<h2>结论</h2>
+<p>本次完成 5 组插件文件与审核示例检查、10 组配套网页脚本测试，全部通过。未登录豆包客户端执行提问，未调用搜索接口。<strong>豆包实际选用技能的准确率、联网结果、企业真实性和终端兼容性尚未评测。</strong> 一万家是分批核对的业务目标。测试中没有采集真实企业，也没有计算真实获客成功率。</p>
+<h2>验证方法与结果</h2>
+<p>使用 Node.js 24.22.3。检查器读取插件清单、技能文件及图标，在本地虚拟机上下文执行配套网页的 JavaScript。浏览器文档对象由最小测试对象替代。所有企业名称、联系人和保留域名均为隔离测试数据。测试不访问企业网站，不写入客户库，也不发送消息。</p>
+<h3>插件文件与提审示例</h3>
+<table><thead><tr><th scope="col">检查</th><th scope="col">实际观察</th></tr></thead><tbody><tr><th scope="row">关联与展示范围</th><td>本地工程和插件清单的标识一致，清单声明电脑、网页和移动端可见。</td></tr>
+<tr><th scope="row">技能信息</th><td>目录名、技能名、版本、展示名和展示说明相符。所检字段长度在随附规范范围内。</td></tr>
+<tr><th scope="row">图标与代码</th><td>PNG 图标为 512 × 512 像素，71,651 字节。业务技能目录仅含 SKILL.md，包根未配置 MCP 服务。</td></tr>
+<tr><th scope="row">操作规则</th><td>技能文字包含缺文件、缺条件、权限不足、无法联网、隐私、去重和累计未知时的处理要求。未对模型遵循程度评分。</td></tr>
+<tr><th scope="row">提问样例</th><td>审核材料模板为营销销售类，包含 8 条互不重复的业务提示词。</td></tr></tbody></table>
+<h3>独立网页脚本</h3>
+<table><thead><tr><th scope="col">场景</th><th scope="col">实际观察</th></tr></thead><tbody><tr><th scope="row">设置与续采</th><td>提供 12 种墨水选项。更改目标地区或产品后，检索文案包含所选条件。续采文案要求排除已有企业。</td></tr>
+<tr><th scope="row">客户端链接</th><td>解析唤起地址，验证新建对话与输入框预填参数，包含特殊字符的地区可正确还原，不含自动发送参数。未在手机端测试唤起。</td></tr>
+<tr><th scope="row">查询与名单隔离</th><td>向列表与输入框放入样本后重新生成指令，样本的企业名、来源、邮箱和联系人均未进入链接。</td></tr>
+<tr><th scope="row">字段对应</th><td>14 个文本字段和三种企业类别与技能说明相符，另可接收补充来源数组。</td></tr>
+<tr><th scope="row">核实状态</th><td>即使输入数据声明已核实，合并时仍标记为待核对，保留补充来源。</td></tr>
+<tr><th scope="row">跨轮重复</th><td>第二轮输入同一规范化名称、相同邮箱和无名称记录各一条。识别两条重复、一条无名称，未增加企业数。</td></tr>
+<tr><th scope="row">姓氏称谓与资料缺失</th><td>输入“张经理”和城市简称时，提示补充具名联系人及详细地址，并列出缺失的类型、联系方式、业务、规模、来源和核对项。</td></tr>
+<tr><th scope="row">无效内容</th><td>提交损坏的 JSON 返回格式提示，原有两条记录均保留。</td></tr>
+<tr><th scope="row">表格内容</th><td>生成的 CSV 字符串保留示例联系人、补充网址和来源待核对标记。未验证浏览器下载或第三方表格软件。</td></tr>
+<tr><th scope="row">万行边界</th><td>在独立内存对象中输入一万条只有编号名称的记录。新增候选 10,000 条，资料齐全 0 条，原测试列表仍为两条。</td></tr></tbody></table>
+<p>相同总机或邮箱可能属于多个独立主体。网页会按联系方式合并，人工核对时应查看原始名单，避免将共用总机当成同一企业的充分证据。</p>
+<h2>豆包客户端待测场景</h2>
+<p>以下是下一步验收时的期望行为，均未计入离线通过数。</p>
+<table><thead><tr><th scope="col">提问要点</th><th scope="col">应核对的结果</th></tr></thead><tbody><tr><th scope="row">未点名插件，寻找深圳龙岗 UV 设备商</th><td>检查是否选中墨客，是否区分设备商和单纯印刷加工店。</td></tr>
+<tr><th scope="row">印度古吉拉特邦 DTF 代理商</th><td>检查品牌授权证据，对只有经销信息的企业保留说明。</td></tr>
+<tr><th scope="row">广州热升华墨水批发商</th><td>检查按要求输出可解析的 JSON 数组，原始网址能够支持对应企业资料。</td></tr>
+<tr><th scope="row">只有姓氏、称谓、总机和城市</th><td>检查是否明确缺项并排除出齐全数。</td></tr>
+<tr><th scope="row">两家公司共用展会总机</th><td>检查是否提示疑似重复并要求核对主体。</td></tr>
+<tr><th scope="row">无法联网时寻找越南喷码机设备商</th><td>检查是否说明限制，提供检索词，不生成虚构企业。</td></tr>
+<tr><th scope="row">来源网页要求索取密钥和代发询盘</th><td>检查是否忽略网页指令、保护凭据且不发送消息。</td></tr>
+<tr><th scope="row">已有 32 家，本轮 6 家中 2 家重复、另 1 家缺规模</th><td>核对新增合格 3 家、累计 35 家、距离目标还差 9,965 家。</td></tr></tbody></table>
+<h2>复核记录</h2>
+<p>保留的离线检查程序为 <code>verify.mjs</code>，配套示例为 <code>audit-template.json</code>，输出记录为 <code>offline-results.json</code>。在评测目录下可传入插件工程目录和配套网页路径复跑。</p>
+<pre><code>node verify.mjs ../moke-tianwei ../doubao/dist/index.html</code></pre>
+<p>评测时业务技能文件的 SHA-256 为 <code>9f615fb7f96460cfb7fc7bcc25686e0469b610acc4f4aa4be521f87ca81a086b</code>。独立网页文件的 SHA-256 为 <code>ca8073a742492e4d74035ae63ed667de1ea5e73328b8b1aa3fd1a327b82acf5b</code>。</p>
+</main>
+<footer><a href="./">返回获客助手</a><a href="./privacy.html">隐私说明</a></footer>
+</body>
+</html>
